@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 3: Memory Formation - From Experience to Long-Term Storage</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Georgia, serif;
+            line-height: 1.8;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow: hidden;
+            height: 100vh;
+        }
+        
+        .presentation-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+        
+        .header h2 {
+            color: #7f8c8d;
+            font-size: 1.2em;
+            font-weight: normal;
+            font-style: italic;
+        }
+        
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.3);
+            height: 8px;
+            margin-top: 15px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #FF6B6B 0%, #FFE66D 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 4px;
+        }
+        
+        .slide-counter {
+            margin-top: 10px;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .slides-container {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            padding: 40px;
+            overflow-y: auto;
+            animation: slideIn 0.5s ease;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .slide-content {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            min-height: 80%;
+        }
+        
+        .slide h3 {
+            color: #2c3e50;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 3px solid #FF6B6B;
+            padding-bottom: 15px;
+        }
+        
+        .slide h4 {
+            color: #34495e;
+            font-size: 1.4em;
+            margin: 25px 0 15px 0;
+        }
+        
+        .slide p {
+            margin: 15px 0;
+            font-size: 1.05em;
+        }
+        
+        .big-idea {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFE66D 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #1a1a1a;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        .visual-callout {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        .visual-callout strong {
+            color: #FFE66D;
+            font-size: 1.2em;
+        }
+        
+        .info-box {
+            background-color: #f8f9fa;
+            border-left: 6px solid #FF6B6B;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+        }
+        
+        .info-box ul {
+            margin: 10px 0 0 20px;
+        }
+        
+        .info-box li {
+            margin: 10px 0;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .memory-box {
+            padding: 20px;
+            border-radius: 10px;
+            border: 3px solid;
+        }
+        
+        .memory-box h4 {
+            margin: 0 0 10px 0;
+            font-size: 1.2em;
+        }
+        
+        .image-placeholder {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: 3px dashed white;
+            padding: 60px 30px;
+            margin: 25px 0;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            font-size: 1.3em;
+            font-weight: bold;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav-button {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFE66D 100%);
+            color: #1a1a1a;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            font-family: Georgia, serif;
+            font-weight: bold;
+        }
+        
+        .nav-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+        
+        .nav-button:active {
+            transform: translateY(0);
+        }
+        
+        .nav-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .nav-button.prev::before {
+            content: "← ";
+        }
+        
+        .nav-button.next::after {
+            content: " →";
+        }
+        
+        .nav-center {
+            text-align: center;
+        }
+        
+        .nav-dots {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ccc;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .dot.active {
+            background: #FF6B6B;
+            width: 30px;
+            border-radius: 5px;
+        }
+        
+        em {
+            color: #2980b9;
+            font-style: italic;
+        }
+        
+        strong {
+            color: #c0392b;
+        }
+        
+        ul {
+            margin: 15px 0 15px 30px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        .activity-slide .slide-content {
+            background: #fff9e6;
+        }
+        
+        .activity-slide h3 {
+            color: white;
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFE66D 100%);
+            padding: 20px;
+            margin: -40px -40px 30px -40px;
+            border-radius: 20px 20px 0 0;
+            border-bottom: none;
+        }
+        
+        .activity-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border: 3px solid #FF6B6B;
+        }
+        
+        .activity-box h4 {
+            color: #FF6B6B;
+            margin-top: 0;
+        }
+        
+        .question-slide .slide-content {
+            background: #d4edda;
+        }
+        
+        .question {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .question-text {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .choices {
+            margin: 15px 0;
+        }
+        
+        .choice {
+            margin: 10px 0;
+            display: block;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .choice:hover {
+            background-color: #e9ecef;
+        }
+        
+        .choice input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+        
+        .check-button {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        
+        .check-button:hover {
+            background: #218838;
+        }
+        
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .feedback.show {
+            display: block;
+        }
+        
+        .feedback.correct {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            color: #155724;
+        }
+        
+        .feedback.incorrect {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            color: #721c24;
+        }
+        
+        .difficulty {
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        .timeline {
+            background: linear-gradient(90deg, #e3f2fd 0%, #f3e5f5 50%, #fff3e0 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 25px 0;
+        }
+        
+        .example-box {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #4caf50;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Your Brain: The Ultimate Learning Machine</h1>
+            <h2>Section 3: Memory Formation - From Experience to Long-Term Storage</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="slide-counter">
+                Slide <span id="currentSlide">1</span> of <span id="totalSlides">11</span>
+            </div>
+        </div>
+
+        <!-- Slides Container -->
+        <div class="slides-container">
+            
+            <!-- SLIDE 1: Title & Hook -->
+            <div class="slide active" data-slide="1">
+                <div class="slide-content">
+                    <h3>Where Do Memories Go? 🧠💭</h3>
+                    <div class="big-idea">
+                        Right now, you're reading these words. In five minutes, you'll remember them. Tomorrow, maybe you'll still remember them. But how does your brain transform this momentary experience into a lasting memory?
+                    </div>
+                    <p style="font-size: 1.2em; text-align: center; margin: 30px 0;">Memory isn't just one thing—it's a complex journey involving different brain systems working together to transform fleeting experiences into permanent knowledge.</p>
+                    <div class="visual-callout">
+                        <strong>Get ready to discover:</strong><br>
+                        How your brain decides what to remember and what to forget, where memories are stored, and why some things (like riding a bike) you never forget while other things (like French vocabulary) slip away so easily.
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2: The Three Memory Systems -->
+            <div class="slide" data-slide="2">
+                <div class="slide-content">
+                    <h3>Three Memory Systems Working Together</h3>
+                    <p>Your brain doesn't have just one memory—it has three distinct memory systems that handle information in different ways and for different lengths of time. Think of them as three different storage facilities, each with its own purpose.</p>
+                    
+                    <!-- Visual diagram illustrating the journey through the three memory systems -->
+                    <img src="memory_formation_image1.png" alt="Diagram showing the flow from sensory memory to working memory to long‑term memory" style="width:100%; height:auto; margin:25px 0; border-radius:15px;">
+                    
+                    <div class="info-box">
+                        <p><strong>🔸 Sensory Memory (0.5-3 seconds):</strong> The briefest memory system. It holds a complete but fleeting impression of what you just saw, heard, or felt. Right now, as you read this, sensory memory is capturing everything on this page, but most of it will vanish in seconds.</p>
+                        
+                        <p><strong>🔸 Short-Term (Working) Memory (15-30 seconds):</strong> Information that captures your attention moves here. This is your brain's "mental workspace" where you actively think about things. It can only hold about 7 items at once (we'll explore this limit!).</p>
+                        
+                        <p><strong>🔸 Long-Term Memory (potentially forever):</strong> With the right processing, information can move from working memory into long-term storage, where it can last a lifetime. This is where your chess knowledge, karate skills, and French vocabulary live.</p>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example in action:</strong> When your French teacher says a new word, your sensory memory captures the sound. If you pay attention, it moves to working memory where you repeat it a few times. If you practice it regularly, it moves into long-term memory where you can retrieve it weeks later!
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 3: Working Memory & The 7±2 Rule -->
+            <div class="slide" data-slide="3">
+                <div class="slide-content">
+                    <h3>Working Memory: Your Brain's Limited Workspace</h3>
+                    <p>Working memory (also called short-term memory) is where your conscious thinking happens. It's the mental space where you hold and manipulate information right now. But here's the catch: <strong>it has a very limited capacity.</strong></p>
+                    
+                    <p>In the 1950s, psychologist George Miller discovered something remarkable: most people can hold about <strong>7 items in working memory at once</strong> (give or take 2, so anywhere from 5 to 9 items). This is called the <em>"7±2 rule."</em></p>
+                    
+                    <div class="big-idea">
+                        Try this: Look at these numbers for 5 seconds, then look away and try to recall them:<br>
+                        <span style="font-size: 1.5em; letter-spacing: 8px; color: #2c3e50;">4 9 2 7 1 8 3 5 6</span><br>
+                        <span style="font-size: 0.8em;">Most people struggle because that's 9 items—right at the edge of working memory's limit!</span>
+                    </div>
+                    
+                    <p>This limitation explains a lot about learning. When you're trying to learn a complex chess opening with many variations, you might feel overwhelmed because you're trying to hold too many moves in working memory at once. Your brain can only juggle so many pieces of information simultaneously.</p>
+                    
+                    <div class="visual-callout">
+                        <strong>💡 The Chunking Solution:</strong><br>
+                        Your brain has a clever workaround! You can group information into meaningful "chunks" to expand working memory. For instance, instead of remembering 9 individual numbers (4-9-2-7-1-8-3-5-6), you could chunk them into three groups: 492-718-356. Now it's only 3 chunks, well within your capacity!<br><br>
+                        Chess masters do this automatically—they see patterns and positions as single chunks rather than individual pieces.
+                    </div>
+                    
+                    <p>Working memory is also temporary. Information fades from working memory in about 15-30 seconds unless you actively rehearse it or it gets encoded into long-term memory. That's why you might forget someone's name seconds after meeting them if you don't repeat it or make an effort to remember it.</p>
+                </div>
+            </div>
+
+            <!-- SLIDE 4: Meet the Hippocampus -->
+            <div class="slide" data-slide="4">
+                <div class="slide-content">
+                    <h3>The Hippocampus: Your Brain's "Save Button"</h3>
+                    <p>If working memory is your mental workspace and long-term memory is your brain's permanent storage, how does information move from one to the other? The answer lies in a seahorse-shaped structure deep in your brain called the <em>hippocampus</em>.</p>
+                    
+                    <!-- Illustration of the hippocampus as the brain’s save button -->
+                    <img src="memory_formation_image2.png" alt="Side view of the brain highlighting the hippocampus and information flow" style="width:100%; height:auto; margin:25px 0; border-radius:15px;">
+                    
+                    <p>The hippocampus acts like a memory-making machine. When you experience something—like learning a new karate kata or studying French verbs—that information first enters your cortex (the outer layer of your brain). The hippocampus then decides whether this information is important enough to save permanently.</p>
+                    
+                    <p>If you're paying attention and the information seems meaningful, the hippocampus begins a process called <em>consolidation</em>. It repeatedly "replays" the experience, sending signals back and forth between itself and various parts of your cortex. Over time (hours, days, or even weeks), this replay strengthens the synaptic connections that encode the memory, gradually transferring it from temporary hippocampal storage to permanent cortical storage.</p>
+                    
+                    <div class="info-box">
+                        <strong>Real Evidence: What Happens Without a Hippocampus?</strong>
+                        <p>Scientists learned about the hippocampus's crucial role from studying people with hippocampal damage. One famous case was a man known as H.M., who had both hippocampi removed to treat severe epilepsy. After the surgery, he could still remember everything from before the operation, and his working memory functioned normally—he could hold a conversation just fine.</p>
+                        <p>But he completely lost the ability to form new long-term memories. He couldn't remember people he'd just met, even if he'd spent hours with them. Every time he saw his doctor, it was like meeting her for the first time. His case proved that the hippocampus is essential for moving information from short-term to long-term storage.</p>
+                    </div>
+                    
+                    <div class="visual-callout">
+                        <strong>Your Hippocampus at Work:</strong><br>
+                        When you analyze a chess game you just played, your hippocampus is consolidating the important moves and patterns. When you sleep tonight, it will replay those patterns, gradually moving them into long-term memory where you can access them in future games!
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 5: The Memory Journey -->
+            <div class="slide" data-slide="5">
+                <div class="slide-content">
+                    <h3>Encoding → Storage → Retrieval</h3>
+                    <p>Memory formation follows three essential stages, and understanding them helps you become a more effective learner.</p>
+                    
+                    <!-- Timeline diagram of encoding, storage and retrieval -->
+                    <img src="memory_formation_image3.png" alt="Timeline diagram for encoding, storage and retrieval" style="width:100%; height:auto; margin:25px 0; border-radius:15px;">
+                    
+                    <h4>Stage 1: Encoding</h4>
+                    <p><em>Encoding</em> is the process of getting information into your brain in the first place. Not everything you experience gets encoded—your brain is selective. Attention is crucial here. If you're trying to learn French vocabulary while watching a video, your encoding will be weak because your attention is divided.</p>
+                    
+                    <p>The quality of encoding matters enormously. When you <em>actively</em> process information—asking questions about it, relating it to things you already know, or explaining it to someone else—you create stronger, more elaborate encodings that are easier to retrieve later.</p>
+                    
+                    <div class="example-box">
+                        <strong>Weak encoding:</strong> Glancing at a French word once.<br>
+                        <strong>Strong encoding:</strong> Saying the word aloud, using it in a sentence, thinking about what it sounds like, maybe even creating a mental image or story involving that word. The more connections you make during encoding, the stronger the memory!
+                    </div>
+                    
+                    <h4>Stage 2: Storage</h4>
+                    <p><em>Storage</em> is the maintenance of encoded information over time. This is where the hippocampus does its consolidation work. During storage, memories can be strengthened through rehearsal or weakened through neglect (remember "use it or lose it" from Section 1?).</p>
+                    
+                    <p>Storage is most vulnerable right after encoding. A memory that's one hour old is fragile. But if you review that information after a delay—say, the next day—you strengthen the storage process. This is why spacing out your practice is so powerful.</p>
+                    
+                    <h4>Stage 3: Retrieval</h4>
+                    <p><em>Retrieval</em> is accessing stored information when you need it. Here's something surprising: <strong>retrieval itself strengthens memory!</strong> Every time you successfully recall something, you make that memory easier to recall in the future.</p>
+                    
+                    <p>This explains why testing yourself is more effective than just re-reading your notes. When you try to remember a French word from memory (retrieval), you strengthen it more than if you just look at it again (re-encoding).</p>
+                    
+                    <div class="big-idea">
+                        The best way to strengthen a memory isn't to put more information IN—<br>it's to practice pulling information OUT!
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 6: Declarative vs Procedural -->
+            <div class="slide" data-slide="6">
+                <div class="slide-content">
+                    <h3>Two Kinds of Long-Term Memory</h3>
+                    <p>Not all long-term memories are the same. Your brain stores different types of information using different systems. Understanding this difference explains some puzzling facts about learning.</p>
+                    
+                    <!-- Split diagram comparing declarative and procedural memory systems -->
+                    <img src="memory_formation_image4.png" alt="Comparison of declarative and procedural memory systems" style="width:100%; height:auto; margin:25px 0; border-radius:15px;">
+                    
+                    <h4>Declarative Memory: Facts and Events</h4>
+                    <p><em>Declarative memory</em> stores facts and events—things you can consciously recall and "declare." This includes:</p>
+                    <ul>
+                        <li><strong>Semantic memory:</strong> Facts and concepts (French vocabulary, chess rules, historical dates)</li>
+                        <li><strong>Episodic memory:</strong> Personal experiences (your last karate class, what you ate for dinner yesterday)</li>
+                    </ul>
+                    
+                    <p>Declarative memories require the hippocampus to form and are stored primarily in your cerebral cortex. These memories are fragile, especially early on—they need rehearsal and retrieval practice to stay strong. This is why you can "forget" French vocabulary if you don't practice.</p>
+                    
+                    <h4>Procedural Memory: Skills and Habits</h4>
+                    <p><em>Procedural memory</em> stores how to do things—physical and mental skills that become automatic with practice. This includes:</p>
+                    <ul>
+                        <li>Motor skills (karate movements, writing, riding a bike)</li>
+                        <li>Perceptual skills (recognizing chess patterns quickly)</li>
+                        <li>Cognitive skills (reading, mental calculations)</li>
+                    </ul>
+                    
+                    <p>Procedural memories rely on different brain structures, primarily the <em>cerebellum</em> (for motor skills) and <em>basal ganglia</em> (for habits). They form more slowly than declarative memories—they require lots of repetition—but once formed, they're incredibly durable. You truly never forget how to ride a bike because procedural memories are so resistant to forgetting.</p>
+                    
+                    <div class="two-column">
+                        <div class="memory-box" style="border-color: #3498db; background: #ebf5fb;">
+                            <h4 style="color: #3498db;">Declarative</h4>
+                            <p><strong>Formed:</strong> Quickly, sometimes in one exposure</p>
+                            <p><strong>Requires:</strong> Conscious attention</p>
+                            <p><strong>Brain area:</strong> Hippocampus + cortex</p>
+                            <p><strong>Can be:</strong> Easily verbalized</p>
+                            <p><strong>Examples:</strong> French words, chess openings, historical facts</p>
+                        </div>
+                        <div class="memory-box" style="border-color: #e74c3c; background: #fadbd8;">
+                            <h4 style="color: #e74c3c;">Procedural</h4>
+                            <p><strong>Formed:</strong> Slowly, through repetition</p>
+                            <p><strong>Requires:</strong> Practice, becomes automatic</p>
+                            <p><strong>Brain area:</strong> Cerebellum + basal ganglia</p>
+                            <p><strong>Can be:</strong> Hard to explain in words</p>
+                            <p><strong>Examples:</strong> Karate kata, riding a bike, touch-typing</p>
+                        </div>
+                    </div>
+                    
+                    <div class="visual-callout">
+                        <strong>Why This Matters for Your Learning:</strong><br>
+                        When learning chess, you need both systems! Declarative memory stores the rules, opening names, and strategic concepts you can explain. Procedural memory develops pattern recognition and automatic responses. That's why studying chess books (declarative) AND playing lots of games (procedural) are both essential—you're training different memory systems!
+                    </div>
+                    
+                    <p>Similarly, in French: vocabulary and grammar rules are declarative (you have to actively practice and retrieve them), but with enough practice, pronunciation and sentence construction can become procedural (automatic and effortless).</p>
+                </div>
+            </div>
+
+            <!-- SLIDE 7: Why Spacing Works -->
+            <div class="slide" data-slide="7">
+                <div class="slide-content">
+                    <h3>The Spacing Effect: Memory Science Explains Why</h3>
+                    <p>In Section 1, you learned that distributed practice (spacing out your learning) beats cramming. Now you understand <em>why</em> at a deeper level—it's all about how memory consolidation works.</p>
+                    
+                    <p>When you first learn something, that information sits in a fragile state. Your hippocampus begins consolidating it, but the process takes time—hours and days, not minutes. If you cram 50 French words in one evening, you're trying to consolidate all 50 simultaneously, and your hippocampus simply can't process that much at once efficiently.</p>
+
+                    <!-- Visual comparison of cramming versus spacing to complement the spacing effect explanation -->
+                    <img src="memory_formation_image5.png" alt="Infographic comparing cramming versus spacing" style="width:100%; height:auto; margin:25px 0; border-radius:15px;">
+                    
+                    <div class="timeline">
+                        <h4 style="margin-top: 0;">Cramming vs. Spacing: What Happens in Your Brain</h4>
+                        <p><strong>Cramming (all at once):</strong></p>
+                        <ul>
+                            <li>Initial encoding: weak because of divided attention across too many items</li>
+                            <li>Hippocampus overwhelmed trying to consolidate everything simultaneously</li>
+                            <li>Memories compete with each other for consolidation resources</li>
+                            <li>Result: Shallow, fragile memories that fade quickly</li>
+                        </ul>
+                        <p style="margin-top: 15px;"><strong>Spacing (distributed over time):</strong></p>
+                        <ul>
+                            <li>Day 1: Learn 10 words → hippocampus begins consolidation</li>
+                            <li>Day 2: Review those 10 → retrieval strengthens them + learn 10 more</li>
+                            <li>Day 3: Review previous 20 → further consolidation + learn 10 more</li>
+                            <li>Result: Each set gets multiple consolidation cycles and retrieval practice, creating strong, durable memories</li>
+                        </ul>
+                    </div>
+                    
+                    <p>But here's what makes spacing even more powerful: <strong>retrieving information after a delay is effortful, and that effort strengthens memory more than easy retrieval.</strong></p>
+                    
+                    <p>When you review something the next day (rather than five minutes later), you have to work harder to recall it because some forgetting has occurred. This effortful retrieval—neuroscientists call it <em>"desirable difficulty"</em>—triggers more robust consolidation than easy retrieval does.</p>
+                    
+                    <div class="big-idea">
+                        Strategic forgetting makes you stronger!<br>
+                        <span style="font-size: 0.8em;">Spacing creates just enough forgetting to make retrieval challenging—and that challenge turbocharges memory formation.</span>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Practical Application:</strong> Instead of reviewing your French vocabulary right after learning it (when it's still easy to remember), wait until the next day. Yes, you'll struggle more to recall the words—but that struggle is exactly what makes the memories permanent. Space your chess tactics training over several days rather than doing 50 puzzles in one session.
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 8: Retrieval Practice & Emotion -->
+            <div class="slide" data-slide="8">
+                <div class="slide-content">
+                    <h3>Two More Memory Principles</h3>
+                    
+                    <h4>Retrieval Practice: Testing as Learning</h4>
+                    <p>Here's a surprising discovery from memory research: <strong>testing yourself on material is not just a way to measure learning—it's one of the most powerful ways to create learning.</strong></p>
+                    
+                    <p>When you try to retrieve information from memory (rather than just reviewing it), several things happen in your brain:</p>
+                    <ul>
+                        <li>The retrieval attempt strengthens the neural pathways for that memory</li>
+                        <li>You identify exactly what you don't know (gaps become obvious)</li>
+                        <li>The effort involved creates stronger, more accessible memories</li>
+                        <li>You practice the very thing you'll need to do later (actually recalling the information)</li>
+                    </ul>
+                    
+                    <div class="info-box">
+                        <p><strong>The Testing Effect in Action:</strong> Researchers compared two groups of students learning the same material.</p>
+                        <p><strong>Group A:</strong> Read the material four times<br>
+                        <strong>Group B:</strong> Read the material once, then took three practice tests</p>
+                        <p><strong>Result:</strong> Group B (the self-testing group) remembered significantly more on a final test one week later, even though they'd spent the same amount of time studying. Retrieval practice beat repeated reading!</p>
+                    </div>
+                    
+                    <div class="visual-callout">
+                        <strong>For Your Learning:</strong><br>
+                        After analyzing a chess game, don't just review the moves—close the book and try to recall the key positions from memory. After learning French vocabulary, use flashcards where you try to remember the word before seeing the answer. After a karate class, mentally rehearse the kata before practicing it physically. Make retrieval part of your practice!
+                    </div>
+                    
+                    <h4 style="margin-top: 30px;">Emotion and Memory: Why You Remember What You Feel</h4>
+                    <p>Have you noticed that you remember exciting, scary, or emotionally significant events much better than ordinary ones? That's not coincidence—it's how your brain is wired.</p>
+                    
+                    <p>Your <em>amygdala</em>, a brain structure involved in processing emotions, works closely with your hippocampus during memory formation. When something triggers strong emotion, the amygdala signals to the hippocampus: "This is important! Save this strongly!" The result? Emotional experiences get prioritized for memory consolidation.</p>
+                    
+                    <p>This has practical implications for learning. Information presented with some emotional engagement—whether through an exciting story, a surprising fact, or personal relevance—gets encoded more strongly than dry, emotionless material.</p>
+                    
+                    <div class="example-box">
+                        <strong>Using Emotion to Learn:</strong> Instead of just memorizing French words as abstract pairs, try creating vivid mental images or funny stories involving them. Make the learning memorable! When studying chess, don't just memorize openings—learn the dramatic games where those openings led to brilliant victories or crushing defeats. The emotional engagement helps memory formation.
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 9: Questions Part 1 -->
+            <div class="slide question-slide" data-slide="9">
+                <div class="slide-content">
+                    <h3>📝 Check Your Understanding (Part 1)</h3>
+                    
+                    <div class="question">
+                        <div class="question-text">1. What is the approximate capacity of working memory according to the "7±2 rule"?</div>
+                        <div class="difficulty">(Recall - Basic)</div>
+                        <div class="choices">
+                            <label class="choice"><input type="radio" name="q1" value="A"> A) 2-4 items</label>
+                            <label class="choice"><input type="radio" name="q1" value="B"> B) 5-9 items</label>
+                            <label class="choice"><input type="radio" name="q1" value="C"> C) 10-15 items</label>
+                            <label class="choice"><input type="radio" name="q1" value="D"> D) Unlimited, as long as you pay attention</label>
+                        </div>
+                        <button class="check-button" onclick="checkAnswer('q1', 'B', 'The 7±2 rule means working memory can typically hold about 7 items (ranging from 5 to 9), which is why we struggle with long lists of information.')">Check Answer</button>
+                        <div class="feedback" id="q1-feedback"></div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">2. What is the primary role of the hippocampus in memory formation?</div>
+                        <div class="difficulty">(Recall - Moderate)</div>
+                        <div class="choices">
+                            <label class="choice"><input type="radio" name="q2" value="A"> A) It stores all memories permanently</label>
+                            <label class="choice"><input type="radio" name="q2" value="B"> B) It processes sensory information before it becomes memory</label>
+                            <label class="choice"><input type="radio" name="q2" value="C"> C) It consolidates information from short-term to long-term memory</label>
+                            <label class="choice"><input type="radio" name="q2" value="D"> D) It controls working memory capacity</label>
+                        </div>
+                        <button class="check-button" onclick="checkAnswer('q2', 'C', 'The hippocampus acts like a memory-making machine, consolidating information from temporary to permanent storage through repeated replay and strengthening of connections.')">Check Answer</button>
+                        <div class="feedback" id="q2-feedback"></div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">3. The three stages of memory are encoding, storage, and retrieval. Which stage is most directly strengthened when you quiz yourself on material?</div>
+                        <div class="difficulty">(Application - Moderate)</div>
+                        <div class="choices">
+                            <label class="choice"><input type="radio" name="q3" value="A"> A) Encoding, because you're learning it again</label>
+                            <label class="choice"><input type="radio" name="q3" value="B"> B) Storage, because you're keeping it in memory longer</label>
+                            <label class="choice"><input type="radio" name="q3" value="C"> C) Retrieval, and this retrieval practice also strengthens the overall memory</label>
+                            <label class="choice"><input type="radio" name="q3" value="D"> D) All three equally</label>
+                        </div>
+                        <button class="check-button" onclick="checkAnswer('q3', 'C', 'Testing yourself directly practices retrieval. The powerful part is that retrieval practice also strengthens storage—pulling information out makes it easier to pull out again!')">Check Answer</button>
+                        <div class="feedback" id="q3-feedback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 10: Questions Part 2 -->
+            <div class="slide question-slide" data-slide="10">
+                <div class="slide-content">
+                    <h3>📝 Check Your Understanding (Part 2)</h3>
+                    
+                    <div class="question">
+                        <div class="question-text">4. Marcus learned how to ride a bike when he was 5 years old. Now he's 9 and hasn't ridden a bike in two years, but when he tries, he can still do it easily. Meanwhile, he forgot most of the Spanish words he learned last year because he hasn't practiced. Why this difference?</div>
+                        <div class="difficulty">(Application - Advanced)</div>
+                        <div class="choices">
+                            <label class="choice"><input type="radio" name="q4" value="A"> A) Bike riding uses declarative memory which is more permanent than procedural memory</label>
+                            <label class="choice"><input type="radio" name="q4" value="B"> B) Bike riding uses procedural memory which is more durable than declarative memory</label>
+                            <label class="choice"><input type="radio" name="q4" value="C"> C) Bike riding is easier than learning a language so it's always remembered better</label>
+                            <label class="choice"><input type="radio" name="q4" value="D"> D) The hippocampus stores bike riding skills permanently but not vocabulary</label>
+                        </div>
+                        <button class="check-button" onclick="checkAnswer('q4', 'B', 'Bike riding is a procedural memory (motor skill) stored in the cerebellum and basal ganglia—these are extremely resistant to forgetting. Spanish words are declarative memories that require ongoing practice to maintain.')">Check Answer</button>
+                        <div class="feedback" id="q4-feedback"></div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">5. Based on what you learned about the spacing effect, if you have 2 hours total to study for a French test, which approach would likely lead to better long-term retention?</div>
+                        <div class="difficulty">(Inference - Advanced)</div>
+                        <div class="choices">
+                            <label class="choice"><input type="radio" name="q5" value="A"> A) Study for 2 hours straight the night before the test</label>
+                            <label class="choice"><input type="radio" name="q5" value="B"> B) Study for 30 minutes each day for four days before the test</label>
+                            <label class="choice"><input type="radio" name="q5" value="C"> C) Study for 1 hour two days before and 1 hour the night before</label>
+                            <label class="choice"><input type="radio" name="q5" value="D"> D) It doesn't matter—2 hours is 2 hours</label>
+                        </div>
+                        <button class="check-button" onclick="checkAnswer('q5', 'B', 'Spacing the practice over four days (30 min each) gives your hippocampus multiple consolidation cycles and provides retrieval practice opportunities. Each session strengthens the memory more than massed practice would.')">Check Answer</button>
+                        <div class="feedback" id="q5-feedback"></div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">6. A student tries two different study methods: Method A involves reading chess strategy notes four times. Method B involves reading the notes once, then taking three practice quizzes trying to recall the strategies. Both take the same amount of time. One week later, which method would likely result in better memory?</div>
+                        <div class="difficulty">(Synthesis - Advanced)</div>
+                        <div class="choices">
+                            <label class="choice"><input type="radio" name="q6" value="A"> A) Method A, because repeated reading strengthens encoding</label>
+                            <label class="choice"><input type="radio" name="q6" value="B"> B) Method B, because retrieval practice strengthens memory more than re-reading</label>
+                            <label class="choice"><input type="radio" name="q6" value="C"> C) They would be equal since both methods take the same time</label>
+                            <label class="choice"><input type="radio" name="q6" value="D"> D) Method A, because seeing the material more times means better consolidation</label>
+                        </div>
+                        <button class="check-button" onclick="checkAnswer('q6', 'B', 'This is the testing effect! Method B forces retrieval practice, which strengthens the memory trace more effectively than passive re-reading. The effort of recalling creates stronger, more accessible memories.')">Check Answer</button>
+                        <div class="feedback" id="q6-feedback"></div>
+                    </div>
+                    
+                    <div style="margin-top: 30px; padding: 15px; background-color: #fff3cd; border-radius: 5px; border-left: 4px solid #ffc107;">
+                        <p style="margin: 0; font-size: 0.9em;"><strong>💡 Remember:</strong> Understanding how memory works gives you superpowers! You can now design your practice sessions (chess, karate, French) based on actual brain science: space your practice, test yourself frequently, and give your hippocampus time to consolidate what you're learning!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 11: Summary -->
+            <div class="slide" data-slide="11">
+                <div class="slide-content">
+                    <h3>🎯 Key Takeaways: Memory Formation</h3>
+                    
+                    <div style="background: linear-gradient(135deg, #FF6B6B 0%, #FFE66D 100%); color: #1a1a1a; padding: 30px; border-radius: 15px; margin: 20px 0;">
+                        <h4 style="text-align: center; margin-top: 0;">Remember These Big Ideas:</h4>
+                        <ul style="font-size: 1.05em; line-height: 1.9;">
+                            <li><strong>Three memory systems</strong> work together: sensory (fleeting), working (limited capacity), and long-term (potentially permanent)</li>
+                            <li>Your <strong>working memory can only hold ~7 items</strong> at once—use chunking to expand capacity</li>
+                            <li>The <strong>hippocampus consolidates</strong> memories from temporary to permanent storage</li>
+                            <li><strong>Encoding → Storage → Retrieval</strong> are the three stages, and retrieval practice strengthens all of them</li>
+                            <li><strong>Declarative memories</strong> (facts) and <strong>procedural memories</strong> (skills) use different brain systems</li>
+                            <li><strong>Spacing beats cramming</strong> because consolidation takes time</li>
+                            <li><strong>Testing yourself</strong> is more effective than re-reading—retrieval is learning!</li>
+                            <li><strong>Emotion enhances memory</strong>—the more meaningful and engaging, the better</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="big-idea" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; margin-top: 30px;">
+                        Now you know not just <em>what</em> to practice, but <em>how</em> to practice for maximum memory formation.<br>
+                        <strong>Use this knowledge to supercharge your chess, karate, and French learning!</strong>
+                    </div>
+                    
+                    <div class="visual-callout" style="margin-top: 25px;">
+                        <strong>Coming Up Next:</strong><br>
+                        Section 4 - Sleep and Learning: Why Your Brain Needs Downtime<br>
+                        <em style="color: white; font-size: 0.9em;">(Discover what happens in your brain while you sleep—and why it's crucial for memory consolidation!)</em>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                        <p style="font-size: 1.1em; margin: 0;">🎉 <strong>Section 3 Complete!</strong> 🎉</p>
+                        <p style="margin: 10px 0 0 0; color: #666;">You're building a complete understanding of how your amazing brain learns!</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-button prev" id="prevBtn" onclick="changeSlide(-1)">Previous</button>
+            <div class="nav-center">
+                <div class="nav-dots" id="navDots"></div>
+                <div style="margin-top: 5px; color: #666; font-size: 0.9em;">
+                    Use arrow keys: ← →
+                </div>
+            </div>
+            <button class="nav-button next" id="nextBtn" onclick="changeSlide(1)">Next</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        // Initialize navigation dots
+        function initDots() {
+            const dotsContainer = document.getElementById('navDots');
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                if (i === 0) dot.classList.add('active');
+                dot.onclick = () => goToSlide(i);
+                dotsContainer.appendChild(dot);
+            }
+        }
+        
+        // Update slide display
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index === currentSlideIndex) {
+                    slide.classList.add('active');
+                }
+            });
+            
+            // Update navigation dots
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, index) => {
+                dot.classList.remove('active');
+                if (index === currentSlideIndex) {
+                    dot.classList.add('active');
+                }
+            });
+            
+            // Update slide counter
+            document.getElementById('currentSlide').textContent = currentSlideIndex + 1;
+            document.getElementById('totalSlides').textContent = totalSlides;
+            
+            // Update progress bar
+            const progress = ((currentSlideIndex + 1) / totalSlides) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            // Update button states
+            document.getElementById('prevBtn').disabled = currentSlideIndex === 0;
+            document.getElementById('nextBtn').disabled = currentSlideIndex === totalSlides - 1;
+            
+            // Scroll slide content to top
+            const activeSlide = slides[currentSlideIndex];
+            activeSlide.scrollTop = 0;
+        }
+        
+        // Change slide
+        function changeSlide(direction) {
+            const newIndex = currentSlideIndex + direction;
+            if (newIndex >= 0 && newIndex < totalSlides) {
+                currentSlideIndex = newIndex;
+                updateSlide();
+            }
+        }
+        
+        // Go to specific slide
+        function goToSlide(index) {
+            if (index >= 0 && index < totalSlides) {
+                currentSlideIndex = index;
+                updateSlide();
+            }
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (e.key === 'ArrowRight') {
+                changeSlide(1);
+            }
+        });
+        
+        // Question checking function
+        function checkAnswer(questionId, correctAnswer, explanation) {
+            const selectedRadio = document.querySelector(`input[name="${questionId}"]:checked`);
+            const feedbackDiv = document.getElementById(`${questionId}-feedback`);
+            
+            if (!selectedRadio) {
+                feedbackDiv.innerHTML = '<p style="margin: 10px 0;">⚠️ Please select an answer first!</p>';
+                feedbackDiv.className = 'feedback show';
+                return;
+            }
+            
+            const userAnswer = selectedRadio.value;
+            
+            if (userAnswer === correctAnswer) {
+                feedbackDiv.innerHTML = `
+                    <p style="margin: 0; font-weight: bold;">✓ Correct!</p>
+                    <p style="margin: 8px 0 0 0;">${explanation}</p>
+                `;
+                feedbackDiv.className = 'feedback show correct';
+            } else {
+                feedbackDiv.innerHTML = `
+                    <p style="margin: 0; font-weight: bold;">✗ Not quite.</p>
+                    <p style="margin: 8px 0 0 0;">The correct answer is <strong>${correctAnswer}</strong>.</p>
+                    <p style="margin: 8px 0 0 0;">${explanation}</p>
+                `;
+                feedbackDiv.className = 'feedback show incorrect';
+            }
+        }
+        
+        // Initialize on load
+        window.onload = () => {
+            initDots();
+            updateSlide();
+        };
+    </script>
+</body>
+</html>
